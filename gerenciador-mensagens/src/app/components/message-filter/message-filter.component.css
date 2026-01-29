@@ -1,0 +1,43 @@
+.filtro {
+  width: 400px;
+  margin-bottom: 30px;
+}
+
+.linha {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+label {
+  width: 130px;
+  font-weight: 500;
+}
+
+input {
+  flex: 1;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  padding: 0 10px;
+}
+
+.btn-buscar {
+  margin-top: 10px;
+  height: 36px;
+  padding: 0 18px;
+  border-radius: 8px;
+  border: none;
+  background-color: #1976d2;
+  color: white;
+  cursor: pointer;
+}
+
+.linha-busca {
+  gap: 10px;
+}
+
+.btn-buscar {
+  margin-top: 0;
+  white-space: nowrap;
+}

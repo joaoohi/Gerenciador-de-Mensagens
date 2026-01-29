@@ -1,0 +1,38 @@
+<h2 mat-dialog-title>
+  {{ data ? 'Editar Chave' : 'Nova Chave' }}
+</h2>
+
+<mat-dialog-content class="dialog-content">
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Chave</mat-label>
+    <input matInput [(ngModel)]="chave">
+  </mat-form-field>
+
+
+  <mat-form-field appearance="outline" style="width: 100%;">
+    <mat-label>Mensagem</mat-label>
+    <textarea matInput rows="3" [(ngModel)]="mensagem"></textarea>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" style="width: 100%;">
+    <mat-label>Canal / Categoria</mat-label>
+    <input matInput [(ngModel)]="canalCategoria">
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" style="width: 100%;">
+    <mat-label>Status</mat-label>
+    <mat-select [(ngModel)]="status">
+      <mat-option value="a">Ativo</mat-option>
+      <mat-option value="i">Inativo</mat-option>
+    </mat-select>
+  </mat-form-field>
+
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="cancelar()">Cancelar</button>
+  <button mat-raised-button color="primary" (click)="salvar()">
+    Salvar
+  </button>
+</mat-dialog-actions>

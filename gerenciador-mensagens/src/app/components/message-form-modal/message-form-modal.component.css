@@ -1,0 +1,29 @@
+:host ::ng-deep .mat-mdc-dialog-content {
+  padding-top: 0 !important;
+  overflow: visible !important;
+}
+
+:host ::ng-deep h2[mat-dialog-title] {
+  margin-bottom: 30px !important;
+}
+
+:host ::ng-deep .mat-form-field {
+  overflow: visible !important;
+}
+
+:host ::ng-deep .mat-form-field-label {
+  overflow: visible !important;
+  clip: auto !important;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.dialog-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 0;
+  overflow: visible;
+}
