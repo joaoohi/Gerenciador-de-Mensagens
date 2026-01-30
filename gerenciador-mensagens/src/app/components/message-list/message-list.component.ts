@@ -3,11 +3,11 @@ import { MatTableModule } from '@angular/material/table';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDialog } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 import { MessageService } from '../../services/message.service';
 import { MessageFormModalComponent } from '../message-form-modal/message-form-modal.component';
-import { MatSnackBar } from '@angular/material/snack-bar';
-
+import { MessageFilterComponent } from '../message-filter/message-filter.component';
 
 @Component({
   selector: 'app-message-list',
@@ -15,7 +15,8 @@ import { MatSnackBar } from '@angular/material/snack-bar';
   imports: [
     MatTableModule,
     MatButtonModule,
-    MatIconModule
+    MatIconModule,
+    MessageFilterComponent
   ],
   templateUrl: './message-list.component.html',
   styleUrl: './message-list.component.css'
@@ -29,20 +30,22 @@ export class MessageListComponent implements OnInit {
     private dialog: MatDialog,
     private messageService: MessageService,
     private snackBar: MatSnackBar
-  ) { }
+  ) {}
 
   ngOnInit(): void {
     this.carregarMensagens();
   }
 
   carregarMensagens(): void {
-    this.messageService.listar({ canalCategoria: 'WHATSAPP' }).subscribe({
-      next: (dados) => {
-        this.mensagens = dados;
-      },
-      error: (erro) => {
-        console.error('Erro ao buscar mensagens', erro);
-      }
+  this.messageService.listar().subscribe({
+    next: dados => this.mensagens = dados,
+    error: erro => console.error('Erro ao buscar mensagens', erro)
+  });
+}
+  buscar(filtros: { chave?: string; canalCategoria?: string }): void {
+    this.messageService.buscar(filtros).subscribe({
+      next: dados => this.mensagens = dados,
+      error: erro => console.error('Erro ao filtrar mensagens', erro)
     });
   }
 
@@ -61,7 +64,6 @@ export class MessageListComponent implements OnInit {
     });
   }
 
-
   abrirModalEditarMensagem(mensagem: any): void {
     const dialogRef = this.dialog.open(MessageFormModalComponent, {
       width: '500px',
@@ -79,28 +81,26 @@ export class MessageListComponent implements OnInit {
   }
 
   excluirMensagem(mensagem: any): void {
-  const snack = this.snackBar.open(
-    `Excluir a chave "${mensagem.chave}"?`,
-    'Excluir',
-    {
-      duration: 5000
-    }
-  );
+    const snack = this.snackBar.open(
+      `Excluir a chave "${mensagem.chave}"?`,
+      'Excluir',
+      { duration: 5000 }
+    );
 
-  snack.onAction().subscribe(() => {
-    this.messageService.inativar(mensagem.chave).subscribe({
-      next: () => {
-        this.snackBar.open('Chave excluída com sucesso', 'OK', {
-          duration: 3000
-        });
-        this.carregarMensagens();
-      },
-      error: () => {
-        this.snackBar.open('Erro ao excluir a chave', 'Fechar', {
-          duration: 3000
-        });
-      }
+    snack.onAction().subscribe(() => {
+      this.messageService.inativar(mensagem.chave).subscribe({
+        next: () => {
+          this.snackBar.open('Chave excluída com sucesso', 'OK', {
+            duration: 3000
+          });
+          this.carregarMensagens();
+        },
+        error: () => {
+          this.snackBar.open('Erro ao excluir a chave', 'Fechar', {
+            duration: 3000
+          });
+        }
+      });
     });
-  });
-}
+  }
 }

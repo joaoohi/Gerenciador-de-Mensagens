@@ -22,12 +22,6 @@ export class MessageService {
       params = params.set('canalCategoria', filtros.canalCategoria);
     }
 
-    if (!filtros?.chave && !filtros?.canalCategoria) {
-      return this.http.get<any[]>(this.apiUrl, {
-        params: { status: 'a' }
-      });
-    }
-
     return this.http.get<any[]>(this.apiUrl, { params });
   }
 
@@ -40,10 +34,16 @@ export class MessageService {
   }
 
   atualizar(chave: string, mensagem: any) {
-  return this.http.put(
-    `${this.apiUrl}/${chave}`,
-    mensagem
-  );
-}
+    return this.http.put(
+      `${this.apiUrl}/${chave}`,
+      mensagem
+    );
+  }
 
+  buscar(filtros: { chave?: string; canalCategoria?: string }) {
+    return this.http.post<any[]>(
+      `${this.apiUrl}/buscar`,
+      filtros
+    );
+  }
 }
