@@ -38,4 +38,12 @@ export class MessageService {
   inativar(chave: string): Observable<any> {
     return this.http.delete<any>(`${this.apiUrl}/${chave}`);
   }
+
+  atualizar(chave: string, mensagem: any) {
+  return this.http.put(
+    `${this.apiUrl}/${chave}`,
+    mensagem
+  );
+}
+
 }

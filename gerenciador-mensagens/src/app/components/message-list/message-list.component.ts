@@ -48,24 +48,31 @@ export class MessageListComponent implements OnInit {
       width: '500px'
     });
 
-    dialogRef.afterClosed().subscribe((resultado) => {
-      if (resultado) {
-        this.messageService.criar(resultado).subscribe({
-          next: () => {
-            this.carregarMensagens();
-          },
-          error: (erro) => {
-            console.error('Erro ao criar mensagem', erro);
-          }
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        this.messageService.criar(result).subscribe({
+          next: () => this.carregarMensagens(),
+          error: err => console.error('Erro ao criar mensagem', err)
         });
       }
     });
   }
 
+
   abrirModalEditarMensagem(mensagem: any): void {
-    this.dialog.open(MessageFormModalComponent, {
+    const dialogRef = this.dialog.open(MessageFormModalComponent, {
       width: '500px',
       data: mensagem
     });
+
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        this.messageService.atualizar(mensagem.chave, result).subscribe({
+          next: () => this.carregarMensagens(),
+          error: err => console.error('Erro ao editar mensagem', err)
+        });
+      }
+    });
   }
+
 }
