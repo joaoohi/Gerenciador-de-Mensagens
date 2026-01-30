@@ -6,6 +6,8 @@ import { MatIconModule } from '@angular/material/icon';
 
 import { MessageService } from '../../services/message.service';
 import { MessageFormModalComponent } from '../message-form-modal/message-form-modal.component';
+import { MatSnackBar } from '@angular/material/snack-bar';
+
 
 @Component({
   selector: 'app-message-list',
@@ -25,7 +27,8 @@ export class MessageListComponent implements OnInit {
 
   constructor(
     private dialog: MatDialog,
-    private messageService: MessageService
+    private messageService: MessageService,
+    private snackBar: MatSnackBar
   ) { }
 
   ngOnInit(): void {
@@ -75,4 +78,29 @@ export class MessageListComponent implements OnInit {
     });
   }
 
+  excluirMensagem(mensagem: any): void {
+  const snack = this.snackBar.open(
+    `Excluir a chave "${mensagem.chave}"?`,
+    'Excluir',
+    {
+      duration: 5000
+    }
+  );
+
+  snack.onAction().subscribe(() => {
+    this.messageService.inativar(mensagem.chave).subscribe({
+      next: () => {
+        this.snackBar.open('Chave excluída com sucesso', 'OK', {
+          duration: 3000
+        });
+        this.carregarMensagens();
+      },
+      error: () => {
+        this.snackBar.open('Erro ao excluir a chave', 'Fechar', {
+          duration: 3000
+        });
+      }
+    });
+  });
+}
 }
