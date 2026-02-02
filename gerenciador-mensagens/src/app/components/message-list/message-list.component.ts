@@ -4,7 +4,6 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatDialog } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
 import { MatSnackBar } from '@angular/material/snack-bar';
-
 import { MessageService } from '../../services/message.service';
 import { MessageFormModalComponent } from '../message-form-modal/message-form-modal.component';
 import { MessageFilterComponent } from '../message-filter/message-filter.component';
@@ -23,7 +22,11 @@ import { MessageFilterComponent } from '../message-filter/message-filter.compone
 })
 export class MessageListComponent implements OnInit {
 
-  displayedColumns: string[] = ['chave', 'mensagem', 'status', 'acoes'];
+  displayedColumns: string[] = ['chave', 
+    'mensagem',
+    'canalCategoria',
+     'status',
+      'acoes'];
   mensagens: any[] = [];
 
   constructor(
